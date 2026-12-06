@@ -2,7 +2,7 @@ Rate Us Unity Package
 ===
 
 ## Description
-This package contains the Rate Us popup: five stars, plus and minus buttons, and Ok. Ok closes the popup; with five stars it also opens the store rating page of the current marketplace.
+This package contains the Rate Us popup: five stars, plus and minus buttons, and Ok. Ok closes the popup; with five stars it also opens the store rating page of the current marketplace. The package loads its config at start, saves the rated state itself (Save package) and sends its own analytics: `RateUs:Show`, `RateUs:Star:<n>`, `RateUs:Rate`.
 
 ## How to use
 First, to fix Git Dependencies, copy the link below and add it to your project via Unity Package Manager: [Installing from a Git URL](https://docs.unity3d.com/Manual/upm-ui-giturl.html)
@@ -15,7 +15,7 @@ https://github.com/sajadimn/noname-oneup-rate-us.git
 ```
 
 ## Dependencies
-Required: `noname-oneup-page-manager`, `noname-oneup-event-manager`, `noname-oneup-utility`, `noname-oneup-localization`, `noname-oneup-dotween`, `noname-oneup-marketplace`, `com.unity.localization`, `com.unity.ugui`.
+Required: `noname-oneup-page-manager`, `noname-oneup-event-manager`, `noname-oneup-utility`, `noname-oneup-localization`, `noname-oneup-dotween`, `noname-oneup-marketplace`, `noname-oneup-analytics`, `noname-oneup-save`, `com.unity.localization`, `com.unity.ugui`.
 
 ## Setup
 On import (or with `OneUp/Rate Us/Setup`) the package adds only what the project does not have yet, and never overwrites a file:
@@ -31,11 +31,22 @@ On import (or with `OneUp/Rate Us/Setup`) the package adds only what the project
 PageManager.Instance.ShowPageByName(RateUsController.PageName);
 ```
 
-✅️ Listen to it: save the rated state, send analytics
+✅️ Decide when to open it
 ```c#
-EventManager.Instance.RegisterGlobalEvent(RateUsController.ShowEvent, value => { });
-EventManager.Instance.RegisterGlobalEvent(RateUsController.ConfirmEvent, value => { int stars = (int)value; });
-EventManager.Instance.RegisterGlobalEvent(RateUsController.RateEvent, value => { });
+if (levelNumber >= RateUsController.RateUsLevel && !RateUsController.IsRated)
+    PageManager.Instance.ShowPageByName(RateUsController.PageName);
 ```
+
+✅️ Move an old rated flag from the game's own save, once at boot
+```c#
+RateUsController.MigrateRated(oldRated);
+```
+
+✅️ React to it (optional)
+```c#
+EventManager.Instance.RegisterGlobalEvent(RateUsController.ConfirmEvent, value => { int stars = (int)value; });
+```
+
+✅️ Tests: `RateUsController.UseRateUsLevel(level)` and `UseRated(rated)` override the level and the rated state in memory (pass null to stop); they are cleared when play starts.
 
 ✅️ Open the store your own way (for example in tests): set `RateUsController.StoreRate`. When it is null, the popup calls `MarketplaceManager.Instance.GetCurrentMarketplace()?.Rate()`.

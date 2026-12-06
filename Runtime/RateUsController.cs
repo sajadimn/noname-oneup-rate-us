@@ -13,6 +13,13 @@ public class RateUsController : Page
     private const float ResetDelay = 0.2f;
 
     public static Action StoreRate;
+    public static string SaveKey = "RateUs";
+
+    private static RateUsConfigs configs;
+    private static int? levelOverride;
+    private static bool? ratedOverride;
+    private static RateUsData ratedData;
+    private static string dataKey;
 
     [SerializeField] private List<RateStarController> rateStars;
     public Button confirm;
@@ -21,6 +28,88 @@ public class RateUsController : Page
     private readonly RateStars stars = new RateStars();
 
     public int Rate => stars.Rate;
+
+    public static RateUsConfigs Configs
+    {
+        get
+        {
+            if (configs == null)
+            {
+                configs = Resources.Load<RateUsConfigs>(RateUsConfigs.ResourceName);
+                if (configs == null)
+                    configs = ScriptableObject.CreateInstance<RateUsConfigs>();
+            }
+
+            return configs;
+        }
+    }
+
+    public static int RateUsLevel => levelOverride ?? Configs.rateUsLevel;
+
+    public static bool IsRated => ratedOverride ?? LoadData().rated;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        StoreRate = null;
+        configs = null;
+        levelOverride = null;
+        ratedOverride = null;
+        ratedData = null;
+        dataKey = null;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void LoadConfigs()
+    {
+        _ = Configs;
+    }
+
+    public static void UseRateUsLevel(int? level)
+    {
+        levelOverride = level;
+    }
+
+    public static void UseRated(bool? rated)
+    {
+        ratedOverride = rated;
+    }
+
+    public static void SetRated(bool rated)
+    {
+        if (ratedOverride.HasValue)
+        {
+            ratedOverride = rated;
+            return;
+        }
+
+        ratedData = new RateUsData { rated = rated };
+        dataKey = SaveKey;
+        SaveManager.Save(SaveKey, ratedData);
+    }
+
+    public static void MigrateRated(bool oldRated)
+    {
+        if (oldRated && !IsRated)
+            SetRated(true);
+    }
+
+    private static RateUsData LoadData()
+    {
+        if (ratedData == null || dataKey != SaveKey)
+        {
+            ratedData = SaveManager.Load<RateUsData>(SaveKey) ?? new RateUsData();
+            dataKey = SaveKey;
+        }
+
+        return ratedData;
+    }
+
+    private static void SendAnalytics(params string[] parts)
+    {
+        if (AnalyticsManager.Instance != null)
+            AnalyticsManager.Instance.SendAnalyticEvent(parts);
+    }
 
     public static RateUsController GetActive()
     {
@@ -38,6 +127,7 @@ public class RateUsController : Page
     protected override void ShowPage(object data = null)
     {
         EventManager.Instance.SendGlobalEvent(ShowEvent, null);
+        SendAnalytics("RateUs", "Show");
         Init();
     }
 
@@ -94,12 +184,15 @@ public class RateUsController : Page
 
     public void Confirm()
     {
+        SetRated(true);
         EventManager.Instance.SendGlobalEvent(ConfirmEvent, stars.Rate);
+        SendAnalytics("RateUs", "Star", stars.Rate.ToString());
         bool opensStore = stars.OpensStore;
         PageManager.Instance.BackToLastPage();
         if (opensStore)
         {
             EventManager.Instance.SendGlobalEvent(RateEvent, null);
+            SendAnalytics("RateUs", "Rate");
             OpenStoreRating();
         }
     }

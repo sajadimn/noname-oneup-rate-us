@@ -1,7 +1,7 @@
 {
   "name": "noname-oneup-rate-us",
   "displayName": "Rate Us",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "unity": "2021.3",
   "license": "Copyright (c) Noname.OneUp All rights reserved. ",
   "type": "Tools",
@@ -17,7 +17,9 @@
     "noname-oneup-utility": "https://github.com/sajadimn/noname-oneup-utility.git",
     "noname-oneup-localization": "https://github.com/sajadimn/noname-oneup-localization.git",
     "noname-oneup-dotween": "https://github.com/sajadimn/noname-oneup-dotween.git",
-    "noname-oneup-marketplace": "https://github.com/sajadimn/noname-oneup-marketplace.git"
+    "noname-oneup-marketplace": "https://github.com/sajadimn/noname-oneup-marketplace.git",
+    "noname-oneup-analytics": "https://github.com/sajadimn/noname-oneup-analytics.git",
+    "noname-oneup-save": "https://github.com/sajadimn/noname-oneup-save.git"
   },
   "samples": [],
   "hideInEditor": true,

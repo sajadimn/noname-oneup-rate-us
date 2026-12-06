@@ -6,6 +6,8 @@
         "Noname.OneUp.EventManager",
         "Noname.OneUp.Singleton",
         "Noname.OneUp.Marketplace",
+        "Noname.OneUp.Analytics",
+        "Noname.OneUp.Save",
         "UnityEngine.UI"
     ],
     "includePlatforms": [],
