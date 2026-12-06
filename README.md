@@ -21,7 +21,7 @@ Required: `noname-oneup-page-manager`, `noname-oneup-event-manager`, `noname-one
 On import (or with `OneUp/Rate Us/Setup`) the package adds only what the project does not have yet, and never overwrites a file:
 1. Its art, `RateUsAtlas` and the button animation into `Assets/Settings/RateUs/Sprites` and `Assets/Settings/RateUs/Animations`, with their import settings.
 2. The `RateUs` prefab into `Assets/Settings/RateUs/Prefabs/Resources/PopUps`, so `PageManager` opens it as `RateUs`.
-3. `RateUsConfigs` into `Assets/Settings/RateUs/Resources`. Set `rateUsLevel`, the level the popup first shows on.
+3. `RateUsConfigs` into `Assets/Settings/RateUs/Resources`. `rateUsLevel` is the level the popup first shows on (24 by default).
 4. The `OK` and `RATE_US_TITLE` texts (English and Persian) into the project's `UI` table, when the table exists and the key is missing.
 
 ## Examples
