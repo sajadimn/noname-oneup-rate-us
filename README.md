@@ -1,0 +1,41 @@
+Rate Us Unity Package
+===
+
+## Description
+This package contains the Rate Us popup: five stars, plus and minus buttons, and Ok. Ok closes the popup; with five stars it also opens the store rating page of the current marketplace.
+
+## How to use
+First, to fix Git Dependencies, copy the link below and add it to your project via Unity Package Manager: [Installing from a Git URL](https://docs.unity3d.com/Manual/upm-ui-giturl.html)
+```
+https://github.com/sajadimn/noname-oneup-upm-git-dependency-resolver.git
+```
+Then, copy the link below and add it to your project via Unity Package Manager: [Installing from a Git URL](https://docs.unity3d.com/Manual/upm-ui-giturl.html)
+```
+https://github.com/sajadimn/noname-oneup-rate-us.git
+```
+
+## Dependencies
+Required: `noname-oneup-page-manager`, `noname-oneup-event-manager`, `noname-oneup-utility`, `noname-oneup-localization`, `noname-oneup-dotween`, `noname-oneup-marketplace`, `com.unity.localization`, `com.unity.ugui`.
+
+## Setup
+On import (or with `OneUp/Rate Us/Setup`) the package adds only what the project does not have yet, and never overwrites a file:
+1. Its art, `RateUsAtlas` and the button animation into `Assets/Settings/RateUs/Sprites` and `Assets/Settings/RateUs/Animations`, with their import settings.
+2. The `RateUs` prefab into `Assets/Settings/RateUs/Prefabs/Resources/PopUps`, so `PageManager` opens it as `RateUs`.
+3. `RateUsConfigs` into `Assets/Settings/RateUs/Resources`. Set `rateUsLevel`, the level the popup first shows on.
+4. The `OK` and `RATE_US_TITLE` texts (English and Persian) into the project's `UI` table, when the table exists and the key is missing.
+
+## Examples
+
+✅️ Open the popup
+```c#
+PageManager.Instance.ShowPageByName(RateUsController.PageName);
+```
+
+✅️ Listen to it: save the rated state, send analytics
+```c#
+EventManager.Instance.RegisterGlobalEvent(RateUsController.ShowEvent, value => { });
+EventManager.Instance.RegisterGlobalEvent(RateUsController.ConfirmEvent, value => { int stars = (int)value; });
+EventManager.Instance.RegisterGlobalEvent(RateUsController.RateEvent, value => { });
+```
+
+✅️ Open the store your own way (for example in tests): set `RateUsController.StoreRate`. When it is null, the popup calls `MarketplaceManager.Instance.GetCurrentMarketplace()?.Rate()`.
