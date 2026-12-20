@@ -1,14 +1,18 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.Localization;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Localization.Tables;
 
 public static class RateUsTextInstaller
 {
     public const string TableName = "UI";
+    public const string TableFolder = "Assets/Localization/Tables";
     public const string EnglishLocale = "en-US";
     public const string PersianLocale = "fa-IR";
+    private static readonly string[] Locales = { EnglishLocale, PersianLocale };
 
     public static readonly RateUsText[] Texts =
     {
@@ -21,11 +25,20 @@ public static class RateUsTextInstaller
         List<string> missing = new List<string>();
         StringTableCollection collection = LocalizationEditorSettings.GetStringTableCollection(TableName);
         if (collection == null)
+        {
+            missing.Add("Table " + TableName);
             return missing;
+        }
+
+        foreach (string locale in Locales)
+        {
+            if (collection.GetTable(locale) == null)
+                missing.Add(TableName + " " + locale);
+        }
 
         foreach (RateUsText text in Texts)
         {
-            foreach (string locale in new[] { EnglishLocale, PersianLocale })
+            foreach (string locale in Locales)
             {
                 StringTable table = collection.GetTable(locale) as StringTable;
                 if (table != null && string.IsNullOrEmpty(table.GetEntry(text.Key)?.Value))
@@ -38,14 +51,30 @@ public static class RateUsTextInstaller
 
     public static bool Install()
     {
-        StringTableCollection collection = LocalizationEditorSettings.GetStringTableCollection(TableName);
-        if (collection == null)
+        List<Locale> locales = Locales.Select(code => LocalizationEditorSettings.GetLocale(code)).Where(l => l != null).ToList();
+        if (locales.Count < Locales.Length)
         {
-            Debug.LogWarning("OneUp Rate Us: no " + TableName + " table, texts not added");
+            Debug.LogWarning("OneUp Rate Us: English and Persian locales are not set up yet, texts not added");
             return false;
         }
 
         bool changed = false;
+        StringTableCollection collection = LocalizationEditorSettings.GetStringTableCollection(TableName);
+        if (collection == null)
+        {
+            collection = LocalizationEditorSettings.CreateStringTableCollection(TableName, TableFolder, locales);
+            changed = true;
+        }
+
+        foreach (string locale in Locales)
+        {
+            if (collection.GetTable(locale) == null)
+            {
+                collection.AddNewTable(locale);
+                changed = true;
+            }
+        }
+
         foreach (RateUsText text in Texts)
         {
             changed |= AddText(collection, EnglishLocale, text.Key, text.English);

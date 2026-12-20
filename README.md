@@ -22,7 +22,7 @@ On import (or with `OneUp/Rate Us/Setup`) the package adds only what the project
 1. Its art, `RateUsAtlas` and the button animation into `Assets/Settings/RateUs/Sprites` and `Assets/Settings/RateUs/Animations`, with their import settings.
 2. The `RateUs` prefab into `Assets/Settings/RateUs/Prefabs/Resources/PopUps`, so `PageManager` opens it as `RateUs`.
 3. `RateUsConfigs` into `Assets/Settings/RateUs/Resources`. `rateUsLevel` is the level the popup first shows on (24 by default).
-4. The `OK` and `RATE_US_TITLE` texts (English and Persian) into the project's `UI` table, when the table exists and the key is missing.
+4. The `OK` and `RATE_US_TITLE` texts (English and Persian) into the project's `UI` table when the key is missing. If the project has no `UI` table, setup creates it in `Assets/Localization/Tables` (English and Persian) first.
 
 ## Examples
 
@@ -50,3 +50,6 @@ EventManager.Instance.RegisterGlobalEvent(RateUsController.ConfirmEvent, value =
 ✅️ Tests: `RateUsController.UseRateUsLevel(level)` and `UseRated(rated)` override the level and the rated state in memory (pass null to stop); they are cleared when play starts.
 
 ✅️ Open the store your own way (for example in tests): set `RateUsController.StoreRate`. When it is null, the popup calls `MarketplaceManager.Instance.GetCurrentMarketplace()?.Rate()`.
+
+## Changelog
+- 1.1.1: when the project has no `UI` table, setup creates it in `Assets/Localization/Tables` with English and Persian tables, then adds its texts; a missing English or Persian table in an existing `UI` table is added too.
