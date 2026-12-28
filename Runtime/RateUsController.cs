@@ -121,6 +121,8 @@ public class RateUsController : Page
     protected override void ShowPage(object data = null)
     {
         EventManager.Instance.SendGlobalEvent(ShowEvent, null);
+        if (AnalyticsManager.Instance != null)
+            AnalyticsManager.Instance.SendAnalyticEvent("RateUs", "Show", "Popup");
         Init();
     }
 

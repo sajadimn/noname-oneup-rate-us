@@ -2,7 +2,7 @@ Rate Us Unity Package
 ===
 
 ## Description
-This package contains the Rate Us popup: five stars, plus and minus buttons, and Ok. Ok closes the popup; with enough stars (`storeRate`, five by default) it also opens the store rating page of the current marketplace. The package loads its config at start, saves the rated state itself (Save package) and sends its own analytics when the player confirms: event `RateUs` with parameter `Star` and the number of stars (`RateUs:Star:<n>` in GameAnalytics).
+This package contains the Rate Us popup: five stars, plus and minus buttons, and Ok. Ok closes the popup; with enough stars (`storeRate`, five by default) it also opens the store rating page of the current marketplace. The package loads its config at start, saves the rated state itself (Save package) and sends its own analytics as one event, `RateUs`: parameter `Show` with `Popup` when the popup opens, and parameter `Star` with the number of stars when the player confirms (`RateUs:Show:Popup` and `RateUs:Star:<n>` in GameAnalytics).
 
 ## How to use
 First, to fix Git Dependencies, copy the link below and add it to your project via Unity Package Manager: [Installing from a Git URL](https://docs.unity3d.com/Manual/upm-ui-giturl.html)
@@ -55,4 +55,4 @@ EventManager.Instance.RegisterGlobalEvent(RateUsController.ConfirmEvent, value =
 - 1.1.1: when the project has no `UI` table, setup creates it in `Assets/Localization/Tables` with English and Persian tables, then adds its texts; a missing English or Persian table in an existing `UI` table is added too.
 
 ## Changelog
-- 1.2.0: new `storeRate` config. The star event is one `RateUs` event with the parameter `Star`, not a separate event name per star count. The `RateUs:Show` and `RateUs:Rate` analytics events are removed.
+- 1.2.0: new `storeRate` config. Analytics are one `RateUs` event with the parameter `Show` or `Star`, not separate event names. The `RateUs:Rate` analytics event is removed.
