@@ -17,7 +17,7 @@ public static class RateUsTextInstaller
     public static readonly RateUsText[] Texts =
     {
         new RateUsText("OK", "Ok", "باشه"),
-        new RateUsText("RATE_US_TITLE", "Give stars to the game", "به بازی چند ستاره می دی؟")
+        new RateUsText("RATE_US_TITLE", "How would you rate this game?", "به بازی چند ستاره می دی؟")
     };
 
     public static List<string> Missing()
