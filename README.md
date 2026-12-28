@@ -2,7 +2,7 @@ Rate Us Unity Package
 ===
 
 ## Description
-This package contains the Rate Us popup: five stars, plus and minus buttons, and Ok. Ok closes the popup; with five stars it also opens the store rating page of the current marketplace. The package loads its config at start, saves the rated state itself (Save package) and sends its own analytics: `RateUs:Show`, `RateUs:Star:<n>`, `RateUs:Rate`.
+This package contains the Rate Us popup: five stars, plus and minus buttons, and Ok. Ok closes the popup; with enough stars (`storeRate`, five by default) it also opens the store rating page of the current marketplace. The package loads its config at start, saves the rated state itself (Save package) and sends its own analytics when the player confirms: event `RateUs` with parameter `Star` and the number of stars (`RateUs:Star:<n>` in GameAnalytics).
 
 ## How to use
 First, to fix Git Dependencies, copy the link below and add it to your project via Unity Package Manager: [Installing from a Git URL](https://docs.unity3d.com/Manual/upm-ui-giturl.html)
@@ -21,7 +21,7 @@ Required: `noname-oneup-page-manager`, `noname-oneup-event-manager`, `noname-one
 On import (or with `OneUp/Rate Us/Setup`) the package adds only what the project does not have yet, and never overwrites a file:
 1. Its art, `RateUsAtlas` and the button animation into `Assets/Settings/RateUs/Sprites` and `Assets/Settings/RateUs/Animations`, with their import settings.
 2. The `RateUs` prefab into `Assets/Settings/RateUs/Prefabs/Resources/PopUps`, so `PageManager` opens it as `RateUs`.
-3. `RateUsConfigs` into `Assets/Settings/RateUs/Resources`. `rateUsLevel` is the level the popup first shows on (24 by default).
+3. `RateUsConfigs` into `Assets/Settings/RateUs/Resources`. `rateUsLevel` is the level the popup first shows on (24 by default). `storeRate` is the lowest number of stars that opens the store (5 by default).
 4. The `OK` and `RATE_US_TITLE` texts (English and Persian) into the project's `UI` table when the key is missing. If the project has no `UI` table, setup creates it in `Assets/Localization/Tables` (English and Persian) first.
 
 ## Examples
@@ -53,3 +53,6 @@ EventManager.Instance.RegisterGlobalEvent(RateUsController.ConfirmEvent, value =
 
 ## Changelog
 - 1.1.1: when the project has no `UI` table, setup creates it in `Assets/Localization/Tables` with English and Persian tables, then adds its texts; a missing English or Persian table in an existing `UI` table is added too.
+
+## Changelog
+- 1.2.0: new `storeRate` config. The star event is one `RateUs` event with the parameter `Star`, not a separate event name per star count. The `RateUs:Show` and `RateUs:Rate` analytics events are removed.
