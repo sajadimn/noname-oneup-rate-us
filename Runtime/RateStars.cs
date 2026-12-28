@@ -12,7 +12,10 @@ public class RateStars
 
     public bool CanPlus => Rate < FullRate;
 
-    public bool OpensStore => Rate == FullRate;
+    public bool OpensStore(int storeRate)
+    {
+        return CanConfirm && Rate >= storeRate;
+    }
 
     public void Set(int rate)
     {

@@ -105,15 +105,14 @@ public class RateUsController : Page
         return ratedData;
     }
 
-    private static void SendAnalytics(params string[] parts)
-    {
-        if (AnalyticsManager.Instance != null)
-            AnalyticsManager.Instance.SendAnalyticEvent(parts);
-    }
-
     public static RateUsController GetActive()
     {
         return PageManager.Instance != null ? PageManager.Instance.GetPageByName(PageName) as RateUsController : null;
+    }
+
+    public static string GetShowValue(object data)
+    {
+        return data is int level ? "Level" + level : "Popup";
     }
 
     protected override void SetPageEvents()
@@ -127,7 +126,8 @@ public class RateUsController : Page
     protected override void ShowPage(object data = null)
     {
         EventManager.Instance.SendGlobalEvent(ShowEvent, null);
-        SendAnalytics("RateUs", "Show");
+        if (AnalyticsManager.Instance != null)
+            AnalyticsManager.Instance.SendAnalyticEvent("RateUs", "Show", GetShowValue(data));
         Init();
     }
 
@@ -186,13 +186,13 @@ public class RateUsController : Page
     {
         SetRated(true);
         EventManager.Instance.SendGlobalEvent(ConfirmEvent, stars.Rate);
-        SendAnalytics("RateUs", "Star", stars.Rate.ToString());
-        bool opensStore = stars.OpensStore;
+        if (AnalyticsManager.Instance != null)
+            AnalyticsManager.Instance.SendAnalyticEvent("RateUs", "Star", stars.Rate.ToString());
+        bool opensStore = stars.OpensStore(Configs.storeRate);
         PageManager.Instance.BackToLastPage();
         if (opensStore)
         {
             EventManager.Instance.SendGlobalEvent(RateEvent, null);
-            SendAnalytics("RateUs", "Rate");
             OpenStoreRating();
         }
     }
