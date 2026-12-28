@@ -2,7 +2,7 @@ Rate Us Unity Package
 ===
 
 ## Description
-This package contains the Rate Us popup: five stars, plus and minus buttons, and Ok. Ok closes the popup; with enough stars (`storeRate`, five by default) it also opens the store rating page of the current marketplace. The package loads its config at start, saves the rated state itself (Save package) and sends its own analytics as one event, `RateUs`: parameter `Show` with `Popup` when the popup opens, and parameter `Star` with the number of stars when the player confirms (`RateUs:Show:Popup` and `RateUs:Star:<n>` in GameAnalytics).
+This package contains the Rate Us popup: five stars, plus and minus buttons, and Ok. Ok closes the popup; with enough stars (`storeRate`, five by default) it also opens the store rating page of the current marketplace. The package loads its config at start, saves the rated state itself (Save package) and sends its own analytics as one event, `RateUs`: parameter `Show` with the player's level (`Level24`) when the popup opens, and parameter `Star` with the number of stars when the player confirms (`RateUs:Show:Level<n>` and `RateUs:Star:<n>` in GameAnalytics).
 
 ## How to use
 First, to fix Git Dependencies, copy the link below and add it to your project via Unity Package Manager: [Installing from a Git URL](https://docs.unity3d.com/Manual/upm-ui-giturl.html)
@@ -29,6 +29,11 @@ On import (or with `OneUp/Rate Us/Setup`) the package adds only what the project
 ✅️ Open the popup
 ```c#
 PageManager.Instance.ShowPageByName(RateUsController.PageName);
+```
+
+✅️ Send the player's level with the show event (without it the event says `Popup`)
+```c#
+PageManager.Instance.ShowPageByName(RateUsController.PageName, data: levelNumber);
 ```
 
 ✅️ Decide when to open it

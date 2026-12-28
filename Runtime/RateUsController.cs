@@ -110,6 +110,11 @@ public class RateUsController : Page
         return PageManager.Instance != null ? PageManager.Instance.GetPageByName(PageName) as RateUsController : null;
     }
 
+    public static string GetShowValue(object data)
+    {
+        return data is int level ? "Level" + level : "Popup";
+    }
+
     protected override void SetPageEvents()
     {
     }
@@ -122,7 +127,7 @@ public class RateUsController : Page
     {
         EventManager.Instance.SendGlobalEvent(ShowEvent, null);
         if (AnalyticsManager.Instance != null)
-            AnalyticsManager.Instance.SendAnalyticEvent("RateUs", "Show", "Popup");
+            AnalyticsManager.Instance.SendAnalyticEvent("RateUs", "Show", GetShowValue(data));
         Init();
     }
 
