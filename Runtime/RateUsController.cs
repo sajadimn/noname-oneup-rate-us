@@ -1,6 +1,6 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -128,22 +128,17 @@ public class RateUsController : Page
         EventManager.Instance.SendGlobalEvent(ShowEvent, null);
         if (AnalyticsManager.Instance != null)
             AnalyticsManager.Instance.SendAnalyticEvent("RateUs", "Show", GetShowValue(data));
-        Init();
+        StartCoroutine(Init());
     }
 
-    private async void Init()
+    private IEnumerator Init()
     {
         for (int i = 0; i < RateStars.FullRate; i++)
         {
             rateStars[i].Init(this, i + 1);
         }
 
-        await Task.Delay(TimeSpan.FromSeconds(ResetDelay));
-        if (this == null)
-        {
-            return;
-        }
-
+        yield return new WaitForSecondsRealtime(ResetDelay);
         SetRate(0);
     }
 

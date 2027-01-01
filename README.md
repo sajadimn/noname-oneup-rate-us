@@ -60,5 +60,6 @@ EventManager.Instance.RegisterGlobalEvent(RateUsController.ConfirmEvent, value =
 - 1.1.1: when the project has no `UI` table, setup creates it in `Assets/Localization/Tables` with English and Persian tables, then adds its texts; a missing English or Persian table in an existing `UI` table is added too.
 
 ## Changelog
+- 1.2.2: the stars start empty in web builds too (the wait before never finished there).
 - 1.2.1: the English title setup adds is «How would you rate this game?» (before, «Give stars to the game»). A title already in the project's `UI` table is not changed.
 - 1.2.0: new `storeRate` config: four and five stars open the store by default (before, only five). Analytics are one `RateUs` event with the parameter `Show` or `Star`, not separate event names. The `RateUs:Rate` analytics event is removed.
